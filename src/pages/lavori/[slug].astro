@@ -8,6 +8,8 @@
 import '../../styles/lavori.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import StackChip from '../../components/StackChip.astro';
+import Scena from '../../components/scene/Scena.astro';
+import { scene } from '../../data/scene';
 import { projects, getProject } from '../../data/projects';
 import { site } from '../../data/site';
 import { localizedPath } from '../../i18n/ui';
@@ -26,6 +28,7 @@ const path = `/lavori/${project.slug}`;
 // inglese per le loro schede (task 1/bloccante).
 const pathEn = project.soloItaliano ? undefined : `/work/${project.slug}`;
 const t = site.it;
+const scena = scene[project.slug];
 
 // `CreativeWork` più le briciole: dieci schede che finora non dichiaravano
 // niente.
@@ -51,6 +54,8 @@ const datiStrutturati = [
     <h1>{project.name}</h1>
     <p class="lead muted">{c.summary}</p>
     <div class="chips">{project.tagIt.map((s) => <StackChip label={s} />)}</div>
+    {project.tecnologie && <div class="chips tecnologie">{project.tecnologie.map((s) => <StackChip label={s} />)}</div>}
+    {scena && <Scena scena={scena} />}
     {/* Le due schede nuove (Portale ricambi, Grip) hanno un solo
         paragrafo di copy in testi.md: un campo lasciato vuoto in
         projects.ts salta la sua sezione invece di renderizzare

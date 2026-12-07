@@ -54,6 +54,9 @@
 .caso h1 { font-size: clamp(2.125rem, 5.4vw, 4rem); line-height: 0.98; letter-spacing: -0.05em; }
 .caso .lead { font-size: 1.0625rem; line-height: 1.55; max-width: 60ch; color: var(--muto); }
 .caso .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+/* Seconda fila: le tecnologie, col colore del rilevamento. */
+.caso .tecnologie { margin-top: -6px; }
+.caso .tecnologie .chip { color: var(--rilevamento-testo); border-color: currentColor; }
 .caso .esito { margin-top: 14px; }
 .caso .esito h2 { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500; letter-spacing: 0; color: var(--rilevamento-testo); text-transform: lowercase; margin-bottom: 8px; }
 .caso .esito p { font-size: 0.9375rem; line-height: 1.6; }

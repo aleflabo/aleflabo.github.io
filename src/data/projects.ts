@@ -29,6 +29,12 @@ export interface Project {
   /** Etichette italiane per /lavori: cosa fa la cosa e a che punto è. Mai nomi di tecnologie. */
   tagIt: string[];
   /**
+   * Tecnologie per /lavori/<slug>, nella seconda fila di etichette. Facoltativo:
+   * dove manca la fila non c'è. Scelte dal committente il 2026-12-07 (prima la
+   * scheda italiana non mostrava tecnologie affatto).
+   */
+  tecnologie?: string[];
+  /**
    * true = niente rotta inglese per questo progetto (né /en/work/[slug], né
    * riga in WorkList): il campo `en` sotto è stato scritto da un
    * implementatore e non approvato da nessuno (§10 della spec), quindi non
@@ -58,12 +64,8 @@ export const projects: Project[] = [
     year: "2024–2026",
     status: "case",
     url: "https://procederai.com",
-    stack: [
-      "Computer Vision",
-      "Applied LLMs",
-      "Agentic AI",
-      "Cloud infrastructure",
-    ],
+    stack: ["RAG", "LLMs & VLMs", "Agentic AI", "Computer Vision", "AWS"],
+    tecnologie: ["RAG", "LLM e VLM", "Agenti AI", "AWS"],
     tags: ["Computer Vision", "Applied LLMs"],
     tagIt: [
       "Computer vision",
@@ -106,6 +108,7 @@ export const projects: Project[] = [
     stack: ["3D web rendering", "CAD conversion pipeline", "Automated testing"],
     tags: ["CAD conversion", "Parts catalog"],
     tagIt: ["Pipeline CAD", "80 test", "IP protetta", "In costruzione"],
+    tecnologie: ["Rendering 3D sul web", "Conversione CAD"],
     soloItaliano: true,
     // Blocco `en` vuoto: il testo precedente era inventato da un implementatore
     // e mai approvato dal committente. Il progetto rientrerà nell'inglese quando
@@ -143,6 +146,7 @@ export const projects: Project[] = [
     stack: ["Web dashboard", "Auto-generated scaffold", "Custom data layer"],
     tags: ["Business dashboard", "Personal initiative"],
     tagIt: ["Gestionale", "Statistiche per area", "Iniziativa mia"],
+    tecnologie: ["React", "Supabase", "Stripe"],
     soloItaliano: true,
     // Blocco `en` vuoto: il testo precedente era inventato da un implementatore
     // e mai approvato dal committente. Il progetto rientrerà nell'inglese quando
@@ -405,7 +409,8 @@ export const projects: Project[] = [
     roleIt: "Nel gruppo fondatore",
     year: "2021–2023",
     status: "case",
-    stack: ["Python", "Computer Vision", "Pose estimation", "On-device"],
+    stack: ["Computer Vision on edge devices", "Pose estimation", "Action recognition", "Python"],
+    tecnologie: ["Computer vision su dispositivi edge", "Pose estimation", "Action recognition", "Python"],
     tags: ["Computer Vision", "MVP"],
     tagIt: ["Lettura della postura", "Tempo reale", "Senza cloud"],
     en: {

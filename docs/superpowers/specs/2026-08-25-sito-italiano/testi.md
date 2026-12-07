@@ -1474,3 +1474,26 @@ Approvati dal committente l'8 novembre 2026 («ok»). Compaiono **solo** a inter
 - `LINK` Torna alla home →
 - `oggetto mail` Nuova richiesta da flaborea.com
 - `testo` (privacy, «Per quanto tempo», a modulo acceso; approvato l'8 novembre 2026) Il sito raccoglie solo quello che scrivete nel modulo di contatto, che Web3Forms mi inoltra: per quanto lo conserva Web3Forms vale la sua informativa. Quello che mi mandate direttamente (un messaggio, un allegato) lo tengo finché serve a rispondervi o a lavorare insieme, e poi lo elimino.
+
+## Schede /lavori: tecnologie e scene animate (2026-12-07)
+
+Approvati dal committente il 7 dicembre 2026: l'ordine della home, le tecnologie
+(richieste da lui per Procedo e HomeSweatHome, proposte e viste nel mockup per Grip e
+il Portale) e i testi delle scene come comparivano nel mockup «Animazioni dei lavori»
+(«ottimo, mi piacciono»). Sorgente nel codice: `src/data/scene.ts`, `tecnologie` in
+`src/data/projects.ts`. Solo italiano.
+
+### Tecnologie
+
+- `etichetta` Procedo: RAG · LLM e VLM · Agenti AI · AWS
+- `etichetta` HomeSweatHome: Computer vision su dispositivi edge · Pose estimation · Action recognition · Python
+- `etichetta` Grip: React · Supabase · Stripe
+- `etichetta` Portale ricambi 3D: Rendering 3D sul web · Conversione CAD
+
+### Scene
+
+- `LINK` ↻ rivedi
+- **Procedo** — `etichetta` 00:41 / 02:10 / 04:55 / 06:30 · `testo` 1. Smonta il carter laterale · 2. Scollega il sensore di prossimità · 3. Allenta i quattro bulloni a 25 Nm · 4. Sostituisci la cinghia · `etichetta` passo 1 · carter / passo 2 · sensore / passo 3 · bulloni ×4 / passo 4 · cinghia · `testo` Che coppia per i bulloni del carter? · 25 Nm, a croce. · `etichetta` passo 3 · 04:55
+- **HomeSweatHome** — `etichetta` sul portatile · 30 fps · `testo` Riconosce l'esercizio: squat · `etichetta` rep 1 / rep 2 / rep 3 · `testo` Esecuzione corretta · Schiena troppo inclinata in avanti · `etichetta` squat / squat · rep 1 / squat · rep 2 / rep 3 · schiena · `testo` «Tieni il petto alto.» · `etichetta` detto a voce, mentre ti alleni · nessun frame esce dal portatile
+- **Grip** — `etichetta` il banco di oggi · banco / deposito / officina / cassa · `testo` Targa letta: cliente e auto in anagrafica · Gomme invernali dallo scaffale B3 · Montaggio ed equilibratura · Vendita registrata, statistiche aggiornate · `etichetta` targa / deposito · B3 / ruota ant. / vendita · `testo` Quante gomme invernali abbiamo in deposito? · 128, di cui 36 da riconsegnare entro venerdì. · `etichetta` statistiche per area
+- **Portale ricambi 3D** — `etichetta` matricola 2291 · `testo` Il cliente apre la sua macchina in 3D · Esploso del gruppo riduttore · Clic sull'ingranaggio · Richiesta già col codice interno · `etichetta` riduttore / esploso / ingranaggio Z32 / codice interno · `testo` Mi serve questo pezzo. · Richiesta arrivata in ufficio ricambi, già associata al codice. · `etichetta` cod. 40-117-B

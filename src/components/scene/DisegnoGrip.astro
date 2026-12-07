@@ -1,0 +1,24 @@
+---
+// Il banco del gommista: auto, scaffale del deposito, scontrino con le statistiche.
+---
+<svg viewBox="0 0 400 250" preserveAspectRatio="none">
+  <rect x="0" y="206" width="400" height="44" fill="#232833"/>
+  <rect x="260" y="40" width="120" height="166" rx="4" fill="#262c37"/>
+  <line x1="260" y1="96" x2="380" y2="96" stroke="#3a424f" stroke-width="4"/><line x1="260" y1="152" x2="380" y2="152" stroke="#3a424f" stroke-width="4"/>
+  <g class="gomme mv"><circle cx="292" cy="128" r="20" fill="#11141a"/><circle cx="292" cy="128" r="9" fill="#3a424f"/><circle cx="342" cy="128" r="20" fill="#11141a"/><circle cx="342" cy="128" r="9" fill="#3a424f"/></g>
+  <circle cx="292" cy="72" r="18" fill="#161a21"/><circle cx="342" cy="72" r="18" fill="#161a21"/><circle cx="292" cy="182" r="18" fill="#161a21"/><circle cx="342" cy="182" r="18" fill="#161a21"/>
+  <path d="M24,176 L34,140 Q40,124 64,120 L96,98 Q108,90 128,90 L176,90 Q196,90 210,104 L228,122 Q246,126 248,146 L248,176 Z" fill="#4a5462"/>
+  <path d="M104,104 L126,98 L170,98 Q186,98 196,110 L204,120 L104,120 Z" fill="#2c323d"/>
+  <rect x="226" y="150" width="22" height="9" rx="1" fill="#e7eaf0"/>
+  <g class="ruota mv"><circle cx="70" cy="178" r="24" fill="#11141a"/><circle class="battistrada" cx="70" cy="178" r="21" fill="none" stroke="#3a3f48" stroke-width="3" stroke-dasharray="4 4"/><circle cx="70" cy="178" r="10" fill="#8a94a4"/><circle cx="70" cy="170" r="2" fill="#3a424f"/></g>
+  <circle cx="200" cy="178" r="24" fill="#11141a"/><circle cx="200" cy="178" r="10" fill="#8a94a4"/>
+  <g class="scontrino mv"><rect x="150" y="250" width="70" height="60" rx="3" fill="#e7eaf0"/><g class="barre" fill="#ff2d6f"><rect x="160" y="276" width="10" height="20"/><rect x="175" y="268" width="10" height="28"/><rect x="190" y="282" width="10" height="14"/><rect x="205" y="262" width="10" height="34"/></g><rect x="160" y="258" width="40" height="4" rx="2" fill="#8a94a4"/></g>
+</svg>
+<style>
+  :global(.s2) .gomme { transform: translateX(-86px); }
+  :global(.s3) .ruota { transform: rotate(360deg); }
+  :global(.s3) .battistrada { stroke: #e7eaf0; }
+  :global(.s4) .scontrino { transform: translateY(-62px); }
+  .barre rect { transform-box: fill-box; transform-origin: bottom; transform: scaleY(0.15); }
+  :global(.s4) .barre rect { transform: scaleY(1); }
+</style>
