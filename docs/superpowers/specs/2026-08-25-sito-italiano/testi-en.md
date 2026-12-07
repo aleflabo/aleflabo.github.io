@@ -2072,3 +2072,14 @@ proposta di chi implementa, approvata dal committente l'8 novembre 2026 («ok»)
 - I'll reply as soon as I've read it. If it's urgent, message me on WhatsApp too.
 - Back to the home page →
 - `[APPROVATO]` (privacy, «For how long», form switched on; 8 November 2026) The site only collects what you write in the contact form, which Web3Forms forwards to me: how long Web3Forms keeps it is set out in its own privacy policy. What you send me directly (a message, an attachment) I keep for as long as it takes to answer you or to work together, and then I delete it.
+
+## Work pages: animated scenes (2026-12-07)
+
+**[TRADOTTO]** — `testi.md`, «Schede /lavori: tecnologie e scene animate (2026-12-07)».
+Translated at the client's request on 7 December 2026 («sì fai anche in inglese»).
+Only Procedo and HomeSweatHome: Grip and Portale ricambi have no English page.
+Source in code: `sceneEn` in `src/data/scene.ts`.
+
+- `LINK` ↻ replay
+- **Procedo** — `etichetta` 00:41 / 02:10 / 04:55 / 06:30 · `testo` 1. Remove the side guard · 2. Disconnect the proximity sensor · 3. Loosen the four bolts at 25 Nm · 4. Replace the belt · `etichetta` step 1 · guard / step 2 · sensor / step 3 · bolts ×4 / step 4 · belt · `testo` What torque for the guard bolts? · 25 Nm, in a cross pattern. · `etichetta` step 3 · 04:55
+- **HomeSweatHome** — `etichetta` on the laptop · 30 fps · `testo` Recognizes the exercise: squat · `etichetta` rep 1 / rep 2 / rep 3 · `testo` Correct form · Back leaning too far forward · `etichetta` squat / squat · rep 1 / squat · rep 2 / rep 3 · back · `testo` “Keep your chest up.” · `etichetta` spoken aloud while you train · no frame leaves the laptop

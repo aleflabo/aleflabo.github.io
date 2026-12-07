@@ -9,6 +9,8 @@
 import '../../../styles/lavori.css';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import StackChip from '../../../components/StackChip.astro';
+import Scena from '../../../components/scene/Scena.astro';
+import { sceneEn } from '../../../data/scene';
 import { projects, getProject } from '../../../data/projects';
 import { site } from '../../../data/site';
 import { annoEn } from '../../../lib/anno';
@@ -30,6 +32,7 @@ const path = `/work/${project.slug}`;
 // verso /lavori/[slug] (task 1/bloccante).
 const pathIt = `/lavori/${project.slug}`;
 const t = site.en;
+const scena = sceneEn[project.slug];
 
 // Gemello della scheda italiana: `CreativeWork` più le briciole.
 const dominio = Astro.site!.toString().replace(/\/$/, '');
@@ -50,6 +53,7 @@ const datiStrutturati = [
     <h1>{project.name}</h1>
     <p class="lead muted">{c.summary}</p>
     <div class="chips">{project.stack.map((s) => <StackChip label={s} />)}</div>
+    {scena && <Scena scena={scena} />}
     {/* Campo vuoto in projects.ts → sezione saltata invece di
         un'intestazione senza corpo, come la gemella italiana
         (correzione giro 1, task-11-report.md). */}

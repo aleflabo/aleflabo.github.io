@@ -1,7 +1,8 @@
 /**
  * Le scene animate delle schede /lavori/<slug> (variante B «Scena», scelta dal
- * committente il 2026-12-07). Testi da testi.md, sezione «Scene animate delle
- * schede». Solo italiano: le schede inglesi non hanno ancora la loro copy.
+ * committente il 2026-12-07). Testi da testi.md e testi-en.md, sezione «Schede
+ * /lavori: tecnologie e scene animate». In inglese solo Procedo e HomeSweatHome:
+ * Grip e il Portale non hanno una scheda inglese (`soloItaliano`).
  *
  * I riquadri sono in unità del viewBox 400×250 del disegno: [x, y, w, h, etichetta].
  */
@@ -21,6 +22,8 @@ export interface Scena {
   fonte: string;
   /** Il passo che la risposta cita. */
   cita: number;
+  /** Il pulsante che fa ripartire la scena. */
+  rivedi: string;
 }
 
 export const scene: Record<string, Scena> = {
@@ -44,6 +47,7 @@ export const scene: Record<string, Scena> = {
     risposta: '25 Nm, a croce.',
     fonte: 'passo 3 · 04:55',
     cita: 2,
+    rivedi: '↻ rivedi',
   },
   homesweathome: {
     disegno: 'homesweathome',
@@ -63,6 +67,7 @@ export const scene: Record<string, Scena> = {
     risposta: '«Tieni il petto alto.»',
     fonte: 'detto a voce, mentre ti alleni · nessun frame esce dal portatile',
     cita: 3,
+    rivedi: '↻ rivedi',
   },
   grip: {
     disegno: 'grip',
@@ -83,6 +88,7 @@ export const scene: Record<string, Scena> = {
     risposta: '128, di cui 36 da riconsegnare entro venerdì.',
     fonte: 'statistiche per area',
     cita: 1,
+    rivedi: '↻ rivedi',
   },
   'portale-ricambi': {
     disegno: 'portale-ricambi',
@@ -103,5 +109,40 @@ export const scene: Record<string, Scena> = {
     risposta: 'Richiesta arrivata in ufficio ricambi, già associata al codice.',
     fonte: 'cod. 40-117-B',
     cita: 3,
+    rivedi: '↻ rivedi',
+  },
+};
+
+/** Le stesse scene sulle schede inglesi: stessi disegni e riquadri, testi da testi-en.md. */
+export const sceneEn: Record<string, Scena> = {
+  procedo: {
+    ...scene.procedo,
+    passi: [
+      ['00:41', '1. Remove the side guard'],
+      ['02:10', '2. Disconnect the proximity sensor'],
+      ['04:55', '3. Loosen the four bolts at 25 Nm'],
+      ['06:30', '4. Replace the belt'],
+    ],
+    riquadri: scene.procedo.riquadri.map(([x, y, w, h], i): Riquadro =>
+      [x, y, w, h, ['step 1 · guard', 'step 2 · sensor', 'step 3 · bolts ×4', 'step 4 · belt'][i]]),
+    domanda: 'What torque for the guard bolts?',
+    risposta: '25 Nm, in a cross pattern.',
+    fonte: 'step 3 · 04:55',
+    rivedi: '↻ replay',
+  },
+  homesweathome: {
+    ...scene.homesweathome,
+    etichetta: 'on the laptop · 30 fps',
+    passi: [
+      ['', 'Recognizes the exercise: squat'],
+      ['rep 1', 'Correct form'],
+      ['rep 2', 'Correct form'],
+      ['rep 3', 'Back leaning too far forward'],
+    ],
+    riquadri: scene.homesweathome.riquadri.map(([x, y, w, h], i): Riquadro =>
+      [x, y, w, h, ['squat', 'squat · rep 1', 'squat · rep 2', 'rep 3 · back'][i]]),
+    risposta: '“Keep your chest up.”',
+    fonte: 'spoken aloud while you train · no frame leaves the laptop',
+    rivedi: '↻ replay',
   },
 };
