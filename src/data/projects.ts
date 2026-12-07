@@ -108,6 +108,7 @@ export const projects: Project[] = [
     stack: ["3D web rendering", "CAD conversion pipeline", "Automated testing"],
     tags: ["CAD conversion", "Parts catalog"],
     tagIt: ["Pipeline CAD", "80 test", "IP protetta", "In costruzione"],
+    tecnologie: ["Rendering 3D sul web", "Conversione CAD"],
     soloItaliano: true,
     // Blocco `en` vuoto: il testo precedente era inventato da un implementatore
     // e mai approvato dal committente. Il progetto rientrerà nell'inglese quando
@@ -145,6 +146,7 @@ export const projects: Project[] = [
     stack: ["Web dashboard", "Auto-generated scaffold", "Custom data layer"],
     tags: ["Business dashboard", "Personal initiative"],
     tagIt: ["Gestionale", "Statistiche per area", "Iniziativa mia"],
+    tecnologie: ["React", "Supabase", "Stripe"],
     soloItaliano: true,
     // Blocco `en` vuoto: il testo precedente era inventato da un implementatore
     // e mai approvato dal committente. Il progetto rientrerà nell'inglese quando

@@ -1,0 +1,162 @@
+---
+// La scena animata di una scheda /lavori/<slug> (variante B, 2026-12-07): un
+// riquadro scuro col disegno, il riquadro di rilevamento che si posa sul pezzo
+// nominato da ogni passo, i passi a destra, una domanda e la risposta in fondo.
+// Senza JavaScript, o con `prefers-reduced-motion`, si vede lo stato finale:
+// passi e risposta sono testo vero e restano leggibili.
+import type { Scena } from '../../data/scene';
+import DisegnoProcedo from './DisegnoProcedo.astro';
+import DisegnoHomeSweatHome from './DisegnoHomeSweatHome.astro';
+import DisegnoGrip from './DisegnoGrip.astro';
+import DisegnoPortaleRicambi from './DisegnoPortaleRicambi.astro';
+
+interface Props { scena: Scena }
+const { scena } = Astro.props;
+const disegni = {
+  procedo: DisegnoProcedo,
+  homesweathome: DisegnoHomeSweatHome,
+  grip: DisegnoGrip,
+  'portale-ricambi': DisegnoPortaleRicambi,
+};
+const Disegno = disegni[scena.disegno];
+const config = JSON.stringify({ disegno: scena.disegno, riquadri: scena.riquadri, tempi: scena.passi.map(([t]) => t), cita: scena.cita });
+---
+<div class="scena" data-scena={config}>
+  <div class="video s1 s2 s3 s4" aria-hidden="true">
+    <Disegno codice={scena.fonte} />
+    <div class="bbox"><i></i></div>
+    <span class="tc">{scena.etichetta}</span>
+    {scena.video && <div class="barra"><div class="testina"></div></div>}
+  </div>
+  <ol class="passi">
+    {scena.passi.map(([t, s], i) => <li class:list={{ cita: i === scena.cita }}><span>{t}</span>{s}</li>)}
+  </ol>
+  <div class="chat">
+    {scena.domanda && <p class="d">{scena.domanda}</p>}
+    <p class="r">{scena.risposta} <b>· {scena.fonte}</b></p>
+  </div>
+  <button class="replay mono" type="button" hidden>↻ rivedi</button>
+</div>
+
+<style>
+  .scena {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px;
+    padding: 22px 22px 52px; margin-top: 6px; background: var(--bianco); border: 1px solid var(--filo); border-radius: var(--raggio-piccolo);
+    background-image: linear-gradient(var(--carta-2) 1px, transparent 1px), linear-gradient(90deg, var(--carta-2) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .video { position: relative; background: #1b1f27; border-radius: var(--raggio-piccolo); aspect-ratio: 16 / 10; overflow: hidden; }
+  .video :global(svg) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .video :global(svg *) { transition: transform 0.9s cubic-bezier(0.4, 0.1, 0.2, 1), opacity 0.6s, fill 0.3s, stroke 0.3s, stroke-dashoffset 1.4s ease-in-out; }
+  .video :global(.mv) { transform-box: fill-box; transform-origin: center; }
+  .bbox { position: absolute; border: 2px solid var(--rilevamento); border-radius: 3px; opacity: 0; transition: all 0.55s cubic-bezier(0.3, 0.7, 0.2, 1); }
+  .bbox.segue { transition: opacity 0.3s; }
+  .bbox i { position: absolute; left: -2px; top: -20px; font: 500 10px var(--font-mono); font-style: normal; background: var(--rilevamento); color: #fff; padding: 2px 5px; border-radius: 2px; white-space: nowrap; }
+  .barra { position: absolute; left: 12px; right: 12px; bottom: 10px; height: 3px; background: #3a414d; border-radius: 2px; }
+  .testina { position: absolute; left: 0; top: -3px; width: 9px; height: 9px; border-radius: 50%; background: #fff; transition: left 0.55s linear; }
+  .tc { position: absolute; right: 12px; top: 10px; font: 11px var(--font-mono); color: #c9ced8; }
+  .passi { list-style: none; display: grid; gap: 8px; align-content: start; margin: 0; padding: 0; }
+  .passi li { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: baseline; padding: 9px 11px; background: var(--bianco); border: 1px solid var(--filo); border-radius: var(--raggio-piccolo); font-size: 0.875rem; transition: opacity 0.4s, transform 0.4s, background 0.3s, border-color 0.3s; }
+  .passi li span { font: 11px var(--font-mono); color: var(--muto); }
+  .passi li.cita { border-color: var(--rilevamento); background: var(--rilevamento-velo); }
+  .chat { grid-column: 1 / -1; display: grid; gap: 8px; }
+  .chat p { font-size: 0.875rem; padding: 9px 12px; border-radius: var(--raggio-piccolo); max-width: 80%; transition: opacity 0.4s; margin: 0; }
+  .chat .d { background: var(--carta-2); justify-self: end; }
+  .chat .r { background: var(--bianco); border: 1px solid var(--filo); justify-self: start; }
+  .chat .r b { font: 500 11px var(--font-mono); color: var(--rilevamento-testo); }
+  .replay { position: absolute; right: 10px; bottom: 10px; font-size: 0.6875rem; color: var(--muto); background: var(--bianco); border: 1px solid var(--filo); border-radius: 4px; padding: 4px 10px; cursor: pointer; min-height: 32px; }
+  .replay:focus-visible { outline: 2px solid var(--rilevamento); outline-offset: 2px; }
+  /* Stati nascosti solo quando lo script anima (classe `anima`). */
+  .anima .passi li:not(.on) { opacity: 0; transform: translateY(6px); }
+  .anima .passi li:not(.on-cita) { border-color: var(--filo); background: var(--bianco); }
+  .anima .chat p:not(.on) { opacity: 0; }
+  @media (max-width: 700px) { .scena { grid-template-columns: minmax(0, 1fr); padding: 16px 16px 52px; } }
+  @media (pointer: coarse) { .replay { min-height: 44px; } }
+</style>
+
+<script>
+  type Riquadro = [number, number, number, number, string];
+  interface Config { disegno: string; riquadri: Riquadro[]; tempi: string[]; cita: number }
+
+  const pct = ([x, y, w, h]: readonly (number | string)[]) => ({ left: +x / 4 + '%', top: +y / 2.5 + '%', width: +w / 4 + '%', height: +h / 2.5 + '%' });
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  // HomeSweatHome: scheletro di profilo, punti in unità del viewBox.
+  // testa, collo, spalla, gomito, polso, anca, ginocchio, caviglia
+  type Posa = [number, number][];
+  const ossa = [[0, 1], [1, 2], [2, 3], [3, 4], [2, 5], [5, 6], [6, 7]];
+  const piedi: Posa = [[200, 58], [200, 78], [200, 86], [214, 112], [222, 136], [200, 140], [202, 176], [200, 206]];
+  const giu: Posa = [[214, 96], [208, 112], [204, 118], [228, 128], [256, 126], [172, 164], [222, 168], [200, 206]];
+  const storto: Posa = [[246, 112], [236, 124], [230, 128], [248, 144], [270, 140], [174, 166], [222, 168], [200, 206]];
+  const mix = (a: Posa, b: Posa, t: number): Posa => a.map(([x, y], i) => [x + (b[i][0] - x) * t, y + (b[i][1] - y) * t]);
+
+  function disegna(g: Element, p: Posa, male: boolean) {
+    g.innerHTML =
+      ossa.map(([a, b], k) => `<line x1="${p[a][0]}" y1="${p[a][1]}" x2="${p[b][0]}" y2="${p[b][1]}" stroke="${male && k === 4 ? '#ffb020' : '#ff2d6f'}" stroke-width="3" stroke-linecap="round"/>`).join('') +
+      `<circle cx="${p[0][0]}" cy="${p[0][1] - 8}" r="11" fill="none" stroke="#ff2d6f" stroke-width="2.5"/>` +
+      p.slice(1).map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" fill="#fff" stroke="#ff2d6f" stroke-width="2"/>`).join('');
+  }
+  function segui(bb: HTMLElement, p: Posa) {
+    const xs = p.map((q) => q[0]), ys = p.map((q) => q[1]);
+    const x = Math.min(...xs) - 18, y = Math.min(...ys) - 26;
+    Object.assign(bb.style, pct([x, y, Math.max(...xs) - x + 18, Math.max(...ys) - y + 8]), { opacity: '1' });
+  }
+
+  function avvia(el: HTMLElement, anima: boolean) {
+    const c: Config = JSON.parse(el.dataset.scena!);
+    const sv = el.querySelector('.video')!, bb = el.querySelector<HTMLElement>('.bbox')!, etichetta = bb.querySelector('i')!;
+    const tc = el.querySelector('.tc')!, th = el.querySelector<HTMLElement>('.testina');
+    const li = [...el.querySelectorAll('.passi li')], chat = [...el.querySelectorAll('.chat p')];
+    const corpo = sv.querySelector('[data-corpo]');
+    const replay = el.querySelector<HTMLButtonElement>('.replay')!;
+    if (corpo) { bb.classList.add('segue'); disegna(corpo, storto, true); segui(bb, storto); etichetta.textContent = c.riquadri[3][4]; }
+    if (!anima) return;
+    let tok = 0;
+
+    async function rep(verso: Posa, male: boolean, resta: boolean, stop: () => boolean) {
+      for (const [a, b] of resta ? [[piedi, verso]] : [[piedi, verso], [verso, piedi]])
+        for (let k = 1; k <= 26; k++) {
+          if (stop()) return;
+          const p = mix(a, b, 0.5 - Math.cos((Math.PI * k) / 26) / 2);
+          disegna(corpo!, p, male && k > 13); segui(bb, p); await wait(28);
+        }
+    }
+
+    async function go() {
+      const me = ++tok, stop = () => me !== tok;
+      el.classList.add('anima');
+      c.riquadri.forEach((_, i) => sv.classList.remove('s' + (i + 1)));
+      li.forEach((l) => l.classList.remove('on', 'on-cita')); chat.forEach((p) => p.classList.remove('on'));
+      bb.style.opacity = '0'; if (th) th.style.left = '0%';
+      if (corpo) disegna(corpo, piedi, false);
+      await wait(400);
+      for (let i = 0; i < c.riquadri.length; i++) {
+        if (stop()) return;
+        etichetta.textContent = c.riquadri[i][4];
+        if (corpo) {
+          if (i === 0) { segui(bb, piedi); await wait(1300); }
+          else await rep(i === 3 ? storto : giu, i === 3, i === 3, stop);
+          if (stop()) return;
+        } else {
+          Object.assign(bb.style, pct(c.riquadri[i]), { opacity: '1' });
+          if (th) { tc.textContent = c.tempi[i]; th.style.left = 18 + i * 22 + '%'; }
+          await wait(800);
+        }
+        sv.classList.add('s' + (i + 1)); li[i].classList.add('on');
+        await wait(corpo ? 300 : 1500);
+      }
+      if (stop()) return;
+      if (!corpo) bb.style.opacity = '0';
+      for (const p of chat) { p.classList.add('on'); await wait(1100); if (stop()) return; }
+      li[c.cita].classList.add('on-cita');
+    }
+
+    replay.hidden = false;
+    replay.addEventListener('click', go);
+    new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); go(); } }, { threshold: 0.4 }).observe(el);
+  }
+
+  // Con movimento ridotto la scena resta ferma sullo stato finale.
+  const anima = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-scena]').forEach((el) => avvia(el, anima));
+</script>
